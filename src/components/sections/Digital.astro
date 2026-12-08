@@ -1,0 +1,142 @@
+---
+import Icon from '../Icon.astro';
+import type { IconName } from '../icons';
+import { t, type Lang } from '../../i18n/utils';
+interface Props {
+  lang: Lang;
+}
+const d = t(Astro.props.lang).digital;
+---
+
+<section class="digital" aria-labelledby="digital-title">
+  <div class="container">
+    <h2 class="h-display text-center digital__title reveal" id="digital-title">{d.title}</h2>
+  </div>
+  <div class="digital__grid">
+    <div class="digital__content">
+      <div class="reveal">
+        <h3 class="h-eyebrow">{d.subtitle}</h3>
+        <p class="digital__lead">{d.text}</p>
+      </div>
+      <ul class="digital__cards">
+        {
+          d.cards.map((card) => (
+            <li class="dcard reveal">
+              <span class="dcard__icon">
+                <Icon name={card.icon as IconName} size={30} />
+              </span>
+              <h4 class="h-eyebrow dcard__title">{card.title}</h4>
+              <p>{card.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <div class="digital__photo reveal">
+      <img src="/images/farmer-digital.webp" alt={d.imageAlt} width="984" height="1188" loading="lazy" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .digital {
+    position: relative;
+    padding-top: clamp(56px, 7vw, 88px);
+    background:
+      repeating-linear-gradient(155deg, rgba(255, 255, 255, 0.06) 0 2px, transparent 2px 9px),
+      linear-gradient(180deg, #6cc34f, #5bb947 60%, #63bd4b);
+    overflow: hidden;
+  }
+  .digital__title {
+    max-width: 30ch;
+    margin-inline: auto;
+    font-size: clamp(1.4rem, 1rem + 1.6vw, 2.2rem);
+  }
+  .digital__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.66fr);
+    gap: clamp(24px, 3vw, 40px);
+    margin-top: clamp(32px, 5vw, 56px);
+    padding-left: max(var(--gutter), calc((100vw - var(--container)) / 2));
+  }
+  .digital__content {
+    padding-bottom: clamp(48px, 7vw, 88px);
+  }
+  .digital__lead {
+    margin-top: 12px;
+    font-size: var(--fs-sm);
+    color: var(--ink);
+    max-width: 62ch;
+  }
+  .digital__cards {
+    list-style: none;
+    margin: 48px 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 52px 30px;
+  }
+  .dcard {
+    position: relative;
+    background: var(--green-card);
+    border-radius: 14px;
+    padding: 40px 22px 26px;
+    transition:
+      transform 0.3s var(--ease),
+      box-shadow 0.3s;
+  }
+  .dcard:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 26px rgba(20, 70, 20, 0.18);
+  }
+  .dcard__icon {
+    position: absolute;
+    top: -28px;
+    left: 20px;
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: var(--white);
+    color: var(--green);
+    box-shadow: 0 0 0 3px var(--green-card);
+  }
+  .dcard__title {
+    font-size: var(--fs-base);
+  }
+  .dcard p {
+    margin-top: 8px;
+    font-size: var(--fs-sm);
+  }
+  .digital__photo {
+    align-self: stretch;
+    border-radius: 36px 0 0 0;
+    overflow: hidden;
+    background: var(--sky-300);
+  }
+  .digital__photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+  }
+  @media (max-width: 860px) {
+    .digital__grid {
+      grid-template-columns: 1fr;
+      padding-inline: var(--gutter);
+    }
+    .digital__content {
+      padding-bottom: 0;
+    }
+    .digital__photo {
+      border-radius: 36px 36px 0 0;
+      max-height: 520px;
+    }
+  }
+  @media (max-width: 560px) {
+    .digital__cards {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

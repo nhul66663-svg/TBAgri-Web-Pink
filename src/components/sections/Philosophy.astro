@@ -1,0 +1,110 @@
+---
+import Icon from '../Icon.astro';
+import { t, type Lang } from '../../i18n/utils';
+interface Props {
+  lang: Lang;
+}
+const d = t(Astro.props.lang).philosophy;
+---
+
+<section class="philo" aria-labelledby="philo-title" data-carousel>
+  <div class="philo__inner">
+    <div class="philo__intro reveal">
+      <h2 class="h-eyebrow" id="philo-title">{d.title}</h2>
+      <p>{d.text}</p>
+      <div class="philo__controls">
+        <button class="round-btn" type="button" data-carousel-prev aria-label={d.prev}>
+          <Icon name="chevron-left" />
+        </button>
+        <button class="round-btn" type="button" data-carousel-next aria-label={d.next}>
+          <Icon name="chevron-right" />
+        </button>
+      </div>
+    </div>
+    <ul class="philo__track" data-carousel-track>
+      {
+        d.items.map((item) => (
+          <li class="philo__item">
+            <img src={`/images/${item.image}.webp`} alt={item.alt} width="740" height="486" loading="lazy" />
+            <span class="philo__label">{item.label}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .philo {
+    background: var(--white);
+    padding-block: clamp(24px, 3vw, 28px);
+    overflow: hidden;
+  }
+  .philo__inner {
+    display: grid;
+    grid-template-columns: minmax(260px, 320px) minmax(0, 1fr);
+    gap: clamp(24px, 6vw, 80px);
+    align-items: center;
+    padding-left: max(var(--gutter), calc((100vw - var(--container)) / 2));
+  }
+  .philo__intro p {
+    margin-top: 14px;
+    font-size: var(--fs-sm);
+    color: var(--ink);
+  }
+  .philo__controls {
+    display: flex;
+    gap: 10px;
+    margin-top: 26px;
+  }
+  .philo__track {
+    list-style: none;
+    margin: 0;
+    padding: 0 var(--gutter) 4px 0;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: clamp(220px, 26vw, 260px);
+    gap: 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .philo__track::-webkit-scrollbar {
+    display: none;
+  }
+  .philo__item {
+    position: relative;
+    scroll-snap-align: start;
+    border-radius: 36px 36px 0 36px;
+    overflow: hidden;
+  }
+  .philo__item img {
+    width: 100%;
+    aspect-ratio: 248 / 200;
+    object-fit: cover;
+    transition: transform 0.6s var(--ease);
+  }
+  .philo__item:hover img {
+    transform: scale(1.05);
+  }
+  .philo__label {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    padding: 8px 16px;
+    background: var(--green);
+    color: var(--white);
+    font-weight: 600;
+    font-size: var(--fs-sm);
+    border-radius: 12px 0 0 0;
+  }
+  @media (max-width: 760px) {
+    .philo__inner {
+      grid-template-columns: 1fr;
+      padding-left: var(--gutter);
+    }
+    .philo__track {
+      grid-auto-columns: 78%;
+    }
+  }
+</style>

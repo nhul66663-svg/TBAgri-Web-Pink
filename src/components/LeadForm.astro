@@ -1,0 +1,367 @@
+---
+import Icon from './Icon.astro';
+import { t, LEAD_ID, whatsappUrl, telUrl, type Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const d = t(lang);
+const L = d.lead;
+const c = d.company;
+---
+
+<section class="lead" id={LEAD_ID} aria-labelledby="lead-title">
+  <div class="container lead__grid">
+    <div class="lead__form-card reveal">
+      <p class="lead__eyebrow">{L.eyebrow}</p>
+      <h2 class="h-display lead__title" id="lead-title">{L.title}</h2>
+      <p class="lead__text">{L.text}</p>
+
+      <form
+        class="lead-form"
+        data-lead-form
+        novalidate
+        data-msg-required={L.errRequired}
+        data-msg-phone={L.errPhone}
+        data-msg-email={L.errEmail}
+        data-msg-consent={L.errConsent}
+        data-msg-sending={L.sending}
+        data-msg-error={L.error}
+      >
+        <input type="hidden" name="lang" value={lang} />
+        <div class="field">
+          <label for="lead-name">{L.name} <span class="req" aria-hidden="true">*</span></label>
+          <input id="lead-name" name="name" type="text" autocomplete="name" required />
+          <p class="field__error" id="lead-name-error" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="lead-company">{L.company}</label>
+          <input id="lead-company" name="company" type="text" autocomplete="organization" />
+        </div>
+        <div class="field">
+          <label for="lead-phone">{L.phone} <span class="req" aria-hidden="true">*</span></label>
+          <input id="lead-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required data-validate="phone" />
+          <p class="field__error" id="lead-phone-error" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="lead-email">{L.email}</label>
+          <input id="lead-email" name="email" type="email" autocomplete="email" data-validate="email" />
+          <p class="field__error" id="lead-email-error" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="lead-type">{L.type}</label>
+          <select id="lead-type" name="type">
+            {L.typeOptions.map((o) => <option value={o}>{o}</option>)}
+          </select>
+        </div>
+        <div class="field">
+          <label for="lead-province">{L.province}</label>
+          <select id="lead-province" name="province">
+            <option value="">{L.provincePlaceholder}</option>
+            {d.provinces.map((p) => <option value={p}>{p}</option>)}
+          </select>
+        </div>
+        <fieldset class="field field--full chips">
+          <legend>{L.interest}</legend>
+          <div class="chips__list">
+            {
+              L.interestOptions.map((o) => (
+                <label class="chip">
+                  <input type="checkbox" name="interest" value={o} />
+                  <span>{o}</span>
+                </label>
+              ))
+            }
+          </div>
+        </fieldset>
+        <div class="field field--full">
+          <label for="lead-message">{L.message}</label>
+          <textarea id="lead-message" name="message" rows="4" placeholder={L.messagePlaceholder}></textarea>
+        </div>
+        <div class="field field--full">
+          <label class="consent">
+            <input type="checkbox" name="consent" required id="lead-consent" />
+            <span>{L.consent}</span>
+          </label>
+          <p class="field__error" id="lead-consent-error" aria-live="polite"></p>
+        </div>
+        <div class="field--full lead-form__actions">
+          <button class="btn btn--green" type="submit" data-submit>
+            <span data-submit-label>{L.submit}</span>
+            <Icon name="arrow-right" />
+          </button>
+        </div>
+        <p class="lead-form__status" role="status" aria-live="polite" data-status></p>
+      </form>
+
+      <div class="lead-success" data-success hidden tabindex="-1">
+        <span class="lead-success__icon"><Icon name="check" size={28} /></span>
+        <p>{L.success}</p>
+      </div>
+    </div>
+
+    <aside class="lead__info reveal" aria-labelledby="company-info-title">
+      <h3 class="h-eyebrow" id="company-info-title">{L.infoTitle}</h3>
+      <p class="lead__company">{c.name}</p>
+      <ul class="info-list">
+        <li><Icon name="pin" /><span>{c.address}</span></li>
+        <li><Icon name="phone" /><a href={telUrl(c.phone)}>{c.phone}</a></li>
+        <li><Icon name="mail" /><a href={`mailto:${c.email}`}>{c.email}</a></li>
+        <li><Icon name="clock" /><span>{c.hours}</span></li>
+      </ul>
+      <a class="btn btn--navy lead__wa" href={whatsappUrl(c.phone)} target="_blank" rel="noopener">
+        <Icon name="whatsapp" />
+        <span>{L.whatsapp}</span>
+      </a>
+    </aside>
+  </div>
+</section>
+
+<style>
+  .lead {
+    padding-block: clamp(56px, 7vw, 96px);
+    background:
+      radial-gradient(1200px 400px at 85% 0%, var(--sky-100), transparent 70%),
+      linear-gradient(180deg, var(--green-50), var(--white));
+  }
+  .lead__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    gap: clamp(20px, 3vw, 36px);
+    align-items: start;
+  }
+  .lead__form-card,
+  .lead__info {
+    background: var(--white);
+    border-radius: var(--radius-lg) var(--radius) var(--radius-lg) var(--radius);
+    box-shadow: var(--shadow);
+    padding: clamp(22px, 4vw, 44px);
+  }
+  .lead__eyebrow {
+    color: var(--green-700);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: var(--fs-xs);
+    margin-bottom: 8px;
+  }
+  .lead__title {
+    font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2rem);
+  }
+  .lead__text {
+    margin-top: 12px;
+    color: var(--ink-soft);
+  }
+  .lead-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 20px;
+    margin-top: 28px;
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+  .field--full {
+    grid-column: 1 / -1;
+  }
+  .field label,
+  .field legend {
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--navy);
+  }
+  .req {
+    color: var(--danger);
+  }
+  .field input[type='text'],
+  .field input[type='tel'],
+  .field input[type='email'],
+  .field select,
+  .field textarea {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 14px;
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    background: var(--white);
+    transition:
+      border-color 0.2s,
+      box-shadow 0.2s;
+  }
+  .field textarea {
+    resize: vertical;
+  }
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    outline: none;
+    border-color: var(--green);
+    box-shadow: 0 0 0 4px rgba(91, 185, 71, 0.18);
+  }
+  .field [aria-invalid='true'] {
+    border-color: var(--danger) !important;
+  }
+  .field__error {
+    min-height: 0;
+    color: var(--danger);
+    font-size: var(--fs-xs);
+  }
+  .field__error:empty {
+    display: none;
+  }
+  .chips {
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+  .chips legend {
+    margin-bottom: 8px;
+  }
+  .chips__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .chip {
+    position: relative;
+    cursor: pointer;
+  }
+  .chip input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+  }
+  .chip span {
+    display: inline-block;
+    padding: 8px 14px;
+    border: 1.5px solid var(--green);
+    border-radius: 999px;
+    color: var(--green-700);
+    font-size: var(--fs-sm);
+    font-weight: 500;
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+  }
+  .chip input:checked + span {
+    background: var(--green);
+    color: var(--white);
+  }
+  .chip input:focus-visible + span {
+    outline: 3px solid var(--navy);
+    outline-offset: 2px;
+  }
+  .consent {
+    display: flex !important;
+    gap: 10px;
+    align-items: flex-start;
+    font-weight: 400 !important;
+    color: var(--ink-soft) !important;
+    cursor: pointer;
+  }
+  .consent input {
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    accent-color: var(--green);
+    flex: none;
+  }
+  .lead-form__actions .btn {
+    min-width: 220px;
+  }
+  .lead-form .btn[disabled] {
+    opacity: 0.7;
+    cursor: progress;
+    transform: none;
+  }
+  .lead-form__status {
+    grid-column: 1 / -1;
+    color: var(--danger);
+    font-size: var(--fs-sm);
+  }
+  .lead-form__status:empty {
+    display: none;
+  }
+  .lead-success {
+    margin-top: 28px;
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    padding: 20px;
+    border-radius: var(--radius);
+    background: var(--green-50);
+    color: var(--green-700);
+    font-weight: 600;
+    animation: fade-in 0.4s var(--ease);
+  }
+  .lead-success:focus {
+    outline: none;
+  }
+  .lead-success__icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    flex: none;
+    border-radius: 50%;
+    background: var(--green);
+    color: var(--white);
+  }
+  .lead__company {
+    margin-top: 12px;
+    font-weight: 700;
+    color: var(--navy);
+    text-transform: uppercase;
+  }
+  .info-list {
+    list-style: none;
+    padding: 0;
+    margin: 18px 0 24px;
+    display: grid;
+    gap: 14px;
+  }
+  .info-list li {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    font-size: var(--fs-sm);
+    color: var(--ink-soft);
+  }
+  .info-list svg {
+    width: 20px;
+    height: 20px;
+    color: var(--green);
+    flex: none;
+    margin-top: 1px;
+  }
+  .info-list a {
+    text-decoration: none;
+    color: var(--navy);
+    font-weight: 500;
+    word-break: break-word;
+  }
+  .info-list a:hover {
+    text-decoration: underline;
+  }
+  .lead__wa {
+    width: 100%;
+  }
+
+  @media (max-width: 900px) {
+    .lead__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 560px) {
+    .lead-form {
+      grid-template-columns: 1fr;
+    }
+    .lead-form__actions .btn {
+      width: 100%;
+    }
+  }
+</style>

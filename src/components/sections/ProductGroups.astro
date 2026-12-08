@@ -1,0 +1,49 @@
+---
+// Grupo de productos y servicios + Semillas e insumos + Mecanización (nền xanh lá nhạt)
+import TabsFeature from './TabsFeature.astro';
+import Mechanization from './Mechanization.astro';
+import { t, type Lang } from '../../i18n/utils';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const d = t(lang);
+---
+
+<section class="products-band" aria-label={d.productGroups.title}>
+  <div class="container products-band__stack">
+    <TabsFeature
+      id="groups"
+      title={d.productGroups.title}
+      tabs={d.productGroups.tabs}
+      image="seeds-hands"
+      imageAlt={d.productGroups.imageAlt}
+      imageWidth={900}
+      imageHeight={834}
+      cta={d.productGroups.cta}
+    />
+    <TabsFeature
+      id="seeds"
+      title={d.seedsInputs.title}
+      tabs={d.seedsInputs.tabs}
+      image="seedling"
+      imageAlt={d.seedsInputs.imageAlt}
+      imageSide="right"
+      imageWidth={900}
+      imageHeight={694}
+    />
+  </div>
+  <Mechanization lang={lang} />
+</section>
+
+<style>
+  .products-band {
+    position: relative;
+    background: var(--green-100);
+    padding-top: clamp(56px, 7vw, 80px);
+  }
+  .products-band__stack {
+    display: grid;
+    gap: clamp(56px, 7vw, 88px);
+  }
+</style>

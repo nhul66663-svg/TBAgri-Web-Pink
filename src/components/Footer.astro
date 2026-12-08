@@ -1,0 +1,169 @@
+---
+import Icon from './Icon.astro';
+import { t, path, navOrder, whatsappUrl, telUrl, type Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const d = t(lang);
+const c = d.company;
+const year = new Date().getFullYear();
+// TODO(nội dung): link Facebook thật
+const facebookUrl = 'https://www.facebook.com/';
+---
+
+<footer class="footer">
+  <img class="footer__sprig" src="/images/footer-sprig.png" alt="" width="200" height="258" loading="lazy" />
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <a href={path('home', lang)} aria-label="TBAgri">
+        <img src="/images/logo-white.png" alt="TBAgri" width="140" height="60" loading="lazy" />
+      </a>
+      <p class="footer__company">{c.name}</p>
+      <div class="footer__social" aria-label={d.footer.social}>
+        <a href={whatsappUrl(c.phone)} target="_blank" rel="noopener" aria-label="WhatsApp"><Icon name="whatsapp" /></a>
+        <a href={facebookUrl} target="_blank" rel="noopener" aria-label="Facebook"><Icon name="facebook" /></a>
+      </div>
+    </div>
+
+    <div>
+      <h2 class="footer__title">{d.footer.contactTitle}</h2>
+      <ul class="footer__list footer__list--icons">
+        <li><Icon name="pin" /><span>{c.address}</span></li>
+        <li><Icon name="mail" /><a href={`mailto:${c.email}`}>{c.email}</a></li>
+        <li><Icon name="phone" /><a href={telUrl(c.phone)}>{c.phone}</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="footer__title">{d.footer.navTitle}</h2>
+      <ul class="footer__list">
+        {navOrder.map((key) => <li><a href={path(key, lang)}>{d.nav[key]}</a></li>)}
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="footer__title">{d.footer.aboutTitle}</h2>
+      <!-- TODO(nội dung): các trang này chưa có, tạm dẫn về trang Introducción -->
+      <ul class="footer__list">
+        {d.footer.about.map((item) => <li><a href={path('intro', lang)}>{item}</a></li>)}
+      </ul>
+    </div>
+  </div>
+  <div class="container footer__bottom">
+    <p>© {year} {c.name}. {d.footer.rights}</p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    position: relative;
+    overflow: hidden;
+    background: var(--green);
+    color: var(--white);
+    padding-block: 56px 28px;
+  }
+  .footer__sprig {
+    position: absolute;
+    right: max(2vw, calc((100vw - var(--container)) / 2 - 40px));
+    bottom: 0;
+    width: 190px;
+    opacity: 0.9;
+    pointer-events: none;
+  }
+  .footer__grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.1fr 1.3fr 0.8fr 1fr;
+    gap: 32px;
+  }
+  .footer__brand img {
+    width: 140px;
+    height: auto;
+  }
+  .footer__company {
+    margin-top: 16px;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: var(--fs-sm);
+    letter-spacing: 0.02em;
+  }
+  .footer__social {
+    display: flex;
+    gap: 12px;
+    margin-top: 18px;
+  }
+  .footer__social a {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
+    color: var(--white);
+    transition: background-color 0.2s;
+  }
+  .footer__social a:hover {
+    background: rgba(255, 255, 255, 0.18);
+  }
+  .footer__social svg {
+    width: 20px;
+    height: 20px;
+  }
+  .footer__title {
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 14px;
+  }
+  .footer__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+    font-size: var(--fs-sm);
+  }
+  .footer__list a {
+    color: var(--white);
+    text-decoration: none;
+    opacity: 0.95;
+  }
+  .footer__list a:hover {
+    text-decoration: underline;
+  }
+  .footer__list--icons li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .footer__list--icons svg {
+    width: 18px;
+    height: 18px;
+    flex: none;
+    margin-top: 1px;
+  }
+  .footer__bottom {
+    position: relative;
+    margin-top: 40px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.35);
+    font-size: var(--fs-xs);
+  }
+  @media (max-width: 900px) {
+    .footer__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .footer__sprig {
+      width: 130px;
+      opacity: 0.5;
+    }
+  }
+  @media (max-width: 560px) {
+    .footer__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,161 @@
+---
+import Icon from '../Icon.astro';
+import CtaButton from '../CtaButton.astro';
+import { t, type Lang } from '../../i18n/utils';
+interface Props {
+  lang: Lang;
+}
+const all = t(Astro.props.lang);
+const d = all.mechanization;
+---
+
+<div class="mech" data-carousel aria-labelledby="mech-title" role="region">
+  <svg class="mech__sprig" viewBox="0 0 120 200" aria-hidden="true">
+    {
+      Array.from({ length: 12 }, (_, i) => {
+        const a = (-70 + i * 14) * (Math.PI / 180);
+        const x = 90 + 70 * Math.cos(a + Math.PI);
+        const y = 100 + 90 * Math.sin(a + Math.PI / 2);
+        return <ellipse cx={x} cy={y} rx="5" ry="10" transform={`rotate(${i * 14 - 40} ${x} ${y})`} />;
+      })
+    }
+  </svg>
+  <div class="container">
+    <h2 class="h-display text-center reveal" id="mech-title">{d.title}</h2>
+    <div class="mech__viewport reveal">
+      <button class="mech__arrow mech__arrow--prev" type="button" data-carousel-prev aria-label={all.philosophy.prev}>
+        <Icon name="chevron-left" size={32} />
+      </button>
+      <ul class="mech__track" data-carousel-track>
+        {
+          d.items.map((item) => (
+            <li class="mech__card">
+              <img src={`/images/${item.image}.webp`} alt={item.alt} width="740" height="528" loading="lazy" />
+              <div class="mech__body">
+                <h3 class="h-eyebrow">{item.title}</h3>
+                <p>{item.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+      <button class="mech__arrow mech__arrow--next" type="button" data-carousel-next aria-label={all.philosophy.next}>
+        <Icon name="chevron-right" size={32} />
+      </button>
+    </div>
+    <div class="mech__cta reveal">
+      <CtaButton label={d.cta} />
+    </div>
+  </div>
+</div>
+
+<style>
+  .mech {
+    position: relative;
+    padding-block: clamp(56px, 7vw, 80px);
+    overflow: hidden;
+  }
+  .mech__sprig {
+    position: absolute;
+    left: -20px;
+    bottom: 40px;
+    width: 160px;
+    fill: rgba(91, 185, 71, 0.35);
+    pointer-events: none;
+  }
+  .mech__viewport {
+    position: relative;
+    margin-top: clamp(28px, 4vw, 40px);
+    padding-inline: 48px;
+  }
+  .mech__track {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 6px;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 2 * 16px) / 3);
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .mech__track::-webkit-scrollbar {
+    display: none;
+  }
+  .mech__card {
+    scroll-snap-align: start;
+    background: var(--white);
+    border-radius: 0 36px 0 36px;
+    padding: 7px;
+    display: flex;
+    flex-direction: column;
+    transition:
+      transform 0.3s var(--ease),
+      box-shadow 0.3s;
+  }
+  .mech__card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+  }
+  .mech__card img {
+    width: 100%;
+    aspect-ratio: 248 / 176;
+    object-fit: cover;
+    border-radius: 0 30px 0 30px;
+  }
+  .mech__body {
+    padding: 20px 14px 22px;
+  }
+  .mech__body p {
+    margin-top: 10px;
+    font-size: var(--fs-sm);
+  }
+  .mech__arrow {
+    position: absolute;
+    top: 40%;
+    border: 0;
+    background: none;
+    color: var(--navy);
+    cursor: pointer;
+    padding: 6px;
+    transition:
+      transform 0.2s,
+      opacity 0.2s;
+  }
+  .mech__arrow:hover {
+    transform: scale(1.15);
+  }
+  .mech__arrow[disabled] {
+    opacity: 0.25;
+    cursor: default;
+    transform: none;
+  }
+  .mech__arrow--prev {
+    left: 0;
+  }
+  .mech__arrow--next {
+    right: 0;
+  }
+  .mech__cta {
+    display: flex;
+    justify-content: center;
+    margin-top: 32px;
+  }
+  @media (max-width: 900px) {
+    .mech__track {
+      grid-auto-columns: calc((100% - 16px) / 2);
+    }
+  }
+  @media (max-width: 600px) {
+    .mech__viewport {
+      padding-inline: 0;
+    }
+    .mech__track {
+      grid-auto-columns: 85%;
+    }
+    .mech__arrow {
+      display: none;
+    }
+  }
+</style>

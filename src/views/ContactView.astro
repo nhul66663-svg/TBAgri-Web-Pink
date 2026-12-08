@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import Benefits from '../components/sections/Benefits.astro';
+import { getLang } from '../i18n/utils';
+const lang = getLang(Astro.currentLocale);
+---
+
+<!-- Lead form (#formulario) + thông tin công ty nằm ngay dưới, trong BaseLayout -->
+<BaseLayout page="contact">
+  <PageHero lang={lang} page="contact" image="contact-field" />
+  <Benefits lang={lang} />
+</BaseLayout>

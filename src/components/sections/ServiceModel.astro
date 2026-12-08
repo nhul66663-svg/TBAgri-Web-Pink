@@ -1,0 +1,108 @@
+---
+import Icon from '../Icon.astro';
+import type { IconName } from '../icons';
+import { t, type Lang } from '../../i18n/utils';
+interface Props {
+  lang: Lang;
+  /** Hiện dải ảnh sản phẩm bên dưới */
+  banner?: boolean;
+}
+const { lang, banner = true } = Astro.props;
+const d = t(lang).serviceModel;
+const icons: IconName[] = ['fertilizer', 'tractor', 'wheat', 'smartphone', 'gear', 'calendar'];
+---
+
+<section class="service" aria-labelledby="service-title">
+  <div class="container">
+    <h2 class="h-eyebrow reveal" id="service-title">{d.title}</h2>
+    <ul class="service__list reveal">
+      {
+        d.items.map((label, i) => (
+          <li class="service__item">
+            <span class="service__icon">
+              <Icon name={icons[i]} size={30} />
+            </span>
+            <span class="service__label">{label}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+  {
+    banner && (
+      <img
+        class="service__banner"
+        src="/images/products-banner.webp"
+        alt={d.bannerAlt}
+        width="2500"
+        height="710"
+        loading="lazy"
+      />
+    )
+  }
+</section>
+
+<style>
+  .service {
+    padding-top: clamp(40px, 5vw, 44px);
+    background: linear-gradient(180deg, var(--sky-100), #e9f4fc 60%, var(--green-100));
+  }
+  .service__list {
+    list-style: none;
+    margin: 24px 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 16px;
+  }
+  .service__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    text-align: center;
+  }
+  .service__item:first-child {
+    align-items: flex-start;
+    text-align: left;
+  }
+  .service__item:last-child {
+    align-items: flex-end;
+    text-align: right;
+  }
+  .service__icon {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--green);
+    color: var(--white);
+    transition: transform 0.3s var(--ease);
+  }
+  .service__item:hover .service__icon {
+    transform: translateY(-4px) rotate(-6deg);
+  }
+  .service__label {
+    color: var(--navy);
+    font-size: var(--fs-sm);
+    font-weight: 500;
+    max-width: 16ch;
+  }
+  .service__banner {
+    width: 100%;
+    margin-top: 12px;
+  }
+  @media (max-width: 760px) {
+    .service__list {
+      grid-template-columns: repeat(3, 1fr);
+      row-gap: 24px;
+    }
+    .service__item,
+    .service__item:first-child,
+    .service__item:last-child {
+      align-items: center;
+      text-align: center;
+    }
+  }
+</style>

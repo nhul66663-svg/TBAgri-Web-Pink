@@ -1,6 +1,6 @@
 # TBAgri website — Kế hoạch Bước 1: Frontend
 
-> **Trạng thái:** đã duyệt kế hoạch, **chưa thực hiện**.
+> **Trạng thái:** Bước 1 (frontend) **đã dựng xong**. Lead form đang gửi giả lập, chờ nối backend ở bước sau.
 > Thiết kế gốc: `TBAgri_website_landingpage_view_compressed.pdf` (1 trang, ảnh 2500×14883, tiếng Tây Ban Nha).
 
 ## Bối cảnh

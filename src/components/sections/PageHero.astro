@@ -1,0 +1,71 @@
+---
+// Banner đầu trang con: tiêu đề + mô tả + breadcrumb
+import { t, path, type Lang, type PageKey } from '../../i18n/utils';
+interface Props {
+  lang: Lang;
+  page: Exclude<PageKey, 'home'>;
+  image?: string;
+}
+const { lang, page, image = 'hero-art' } = Astro.props;
+const d = t(lang);
+const h = d.pageHero[page];
+---
+
+<section class="page-hero" style={`--bg:url('/images/${image}.webp')`}>
+  <div class="container page-hero__inner">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href={path('home', lang)}>{d.nav.home}</a></li>
+        <li aria-current="page">{d.nav[page]}</li>
+      </ol>
+    </nav>
+    <h1 class="h-display page-hero__title">{h.title}</h1>
+    <p class="page-hero__text">{h.text}</p>
+  </div>
+</section>
+
+<style>
+  .page-hero {
+    position: relative;
+    padding-block: clamp(48px, 7vw, 88px);
+    background:
+      linear-gradient(90deg, rgba(238, 247, 253, 0.97) 0%, rgba(238, 247, 253, 0.88) 45%, rgba(238, 247, 253, 0.25) 100%),
+      var(--bg) center 70% / cover no-repeat;
+    overflow: hidden;
+  }
+  .page-hero__inner {
+    animation: fade-in 0.6s var(--ease) both;
+  }
+  .crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    margin: 0 0 14px;
+    padding: 0;
+    font-size: var(--fs-xs);
+    color: var(--ink-soft);
+  }
+  .crumbs li + li::before {
+    content: '/';
+    margin-right: 8px;
+    color: var(--green);
+  }
+  .crumbs a {
+    color: var(--green-700);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .crumbs a:hover {
+    text-decoration: underline;
+  }
+  .page-hero__title {
+    font-size: var(--fs-h1);
+  }
+  .page-hero__text {
+    margin-top: 14px;
+    max-width: 52ch;
+    color: var(--navy);
+    font-size: var(--fs-lg);
+  }
+</style>

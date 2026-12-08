@@ -1,0 +1,108 @@
+---
+// Khối "tiêu đề + tab số hình hạt lúa + ảnh" dùng cho Grupo de productos và Semillas e insumos.
+import CtaButton from '../CtaButton.astro';
+
+interface Props {
+  id: string;
+  title: string;
+  tabs: { title: string; text: string }[];
+  image: string;
+  imageAlt: string;
+  imageSide?: 'left' | 'right';
+  imageWidth: number;
+  imageHeight: number;
+  cta?: string;
+}
+const { id, title, tabs, image, imageAlt, imageSide = 'left', imageWidth, imageHeight, cta } = Astro.props;
+---
+
+<div class:list={['feature', `feature--img-${imageSide}`]}>
+  <div class="feature__media reveal">
+    <img src={`/images/${image}.webp`} alt={imageAlt} width={imageWidth} height={imageHeight} loading="lazy" />
+  </div>
+  <div class="feature__body reveal" data-tabs>
+    <h2 class="h-display feature__title" id={`${id}-title`}>{title}</h2>
+    {cta && <CtaButton label={cta} class="feature__cta" />}
+    {
+      tabs.map((tab, i) => (
+        <div
+          class="tab-panel feature__panel"
+          role="tabpanel"
+          id={`${id}-panel-${i}`}
+          aria-labelledby={`${id}-tab-${i}`}
+          hidden={i !== 0}
+        >
+          <h3 class="h-eyebrow">{tab.title}</h3>
+          <p>{tab.text}</p>
+        </div>
+      ))
+    }
+    <div class="grain-tabs" role="tablist" aria-labelledby={`${id}-title`}>
+      {
+        tabs.map((tab, i) => (
+          <button
+            class="grain-tab"
+            type="button"
+            role="tab"
+            id={`${id}-tab-${i}`}
+            aria-controls={`${id}-panel-${i}`}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            tabindex={i === 0 ? 0 : -1}
+            title={tab.title}
+          >
+            <span>{i + 1}</span>
+          </button>
+        ))
+      }
+    </div>
+  </div>
+</div>
+
+<style>
+  .feature {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(28px, 6vw, 64px);
+    align-items: center;
+  }
+  .feature--img-right .feature__media {
+    order: 2;
+  }
+  .feature__media img {
+    width: 100%;
+    border-radius: 0 60px 0 60px;
+    object-fit: cover;
+  }
+  .feature--img-right .feature__media img {
+    border-radius: 60px 0 60px 0;
+  }
+  .feature__title {
+    font-size: clamp(1.5rem, 1.1rem + 1.5vw, 2.2rem);
+  }
+  .feature__body :global(.feature__cta) {
+    margin-top: 20px;
+  }
+  .feature__panel {
+    margin-top: clamp(24px, 3vw, 36px);
+    min-height: 140px;
+  }
+  .feature__panel p {
+    margin-top: 12px;
+    font-size: var(--fs-sm);
+    max-width: 44ch;
+  }
+  .grain-tabs {
+    margin-top: 20px;
+  }
+  @media (max-width: 760px) {
+    .feature {
+      grid-template-columns: 1fr;
+    }
+    .feature--img-right .feature__media {
+      order: 0;
+    }
+    .feature__panel {
+      min-height: 0;
+    }
+  }
+</style>

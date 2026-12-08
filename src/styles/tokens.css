@@ -1,0 +1,42 @@
+:root {
+  /* Màu lấy từ thiết kế */
+  --navy: #0c3b7f;
+  --navy-700: #082c61;
+  --green: #62bb46;
+  --green-600: #4aa338;
+  --green-700: #3a8a2b;
+  --green-50: #e9f6e2;
+  --green-100: #d3ebc4;
+  --green-card: #ddf7d0;
+  --sky-50: #eef7fd;
+  --sky-100: #dbeefb;
+  --sky-300: #a8d4f3;
+  --gold: #f3cf55;
+  --ink: #1d2a3a;
+  --ink-soft: #3c4a5c;
+  --line: #c9d3dc;
+  --white: #ffffff;
+  --danger: #c0392b;
+
+  /* Chữ */
+  --font-head: 'Domine', Georgia, 'Times New Roman', serif;
+  --font-body: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --fs-xs: 0.8125rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-h3: clamp(1.05rem, 0.95rem + 0.4vw, 1.2rem);
+  --fs-h2: clamp(1.6rem, 1.2rem + 1.6vw, 2.4rem);
+  --fs-h1: clamp(2rem, 1.3rem + 2.8vw, 3.4rem);
+
+  /* Bố cục */
+  --container: 1100px;
+  --gutter: clamp(16px, 4vw, 32px);
+  --radius-sm: 8px;
+  --radius: 16px;
+  --radius-lg: 36px;
+  --shadow: 0 10px 30px rgba(12, 59, 127, 0.12);
+  --shadow-sm: 0 4px 14px rgba(12, 59, 127, 0.1);
+  --header-h: 72px;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}

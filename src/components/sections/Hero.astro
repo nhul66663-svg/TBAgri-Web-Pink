@@ -1,0 +1,80 @@
+---
+import { t, type Lang } from '../../i18n/utils';
+interface Props {
+  lang: Lang;
+}
+const d = t(Astro.props.lang).hero;
+---
+
+<section class="hero">
+  <div class="container hero__inner">
+    <h1 class="hero__title">
+      <span class="hero__title-main">{d.title}</span>
+      <span class="hero__title-sub">{d.subtitle}</span>
+    </h1>
+  </div>
+  <div class="container hero__art-wrap">
+    <img
+      class="hero__art"
+      src="/images/hero-art.webp"
+      alt={d.imageAlt}
+      width="1850"
+      height="750"
+      fetchpriority="high"
+    />
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    padding-top: clamp(28px, 4vw, 40px);
+    background: linear-gradient(180deg, #a9d5f4 0%, #cfe7f8 30%, #e9f3f6 55%, #f6e7a8 100%);
+    overflow: hidden;
+  }
+  .hero__inner {
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+  .hero__title {
+    font-family: var(--font-head);
+    font-weight: 700;
+    text-transform: uppercase;
+    line-height: 1.12;
+    animation: hero-in 0.9s var(--ease) both;
+  }
+  .hero__title-main {
+    display: block;
+    color: var(--navy);
+    font-size: var(--fs-h1);
+  }
+  .hero__title-sub {
+    display: block;
+    max-width: 30ch;
+    margin: 0.35em auto 0;
+    color: var(--green-700);
+    font-size: clamp(1.05rem, 0.8rem + 1.2vw, 1.75rem);
+  }
+  .hero__art-wrap {
+    margin-top: clamp(-10px, -1vw, 0px);
+    padding-inline: 0;
+  }
+  .hero__art {
+    width: 100%;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 12%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 12%);
+    animation: hero-in 1.1s 0.15s var(--ease) both;
+  }
+  @keyframes hero-in {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+  }
+  @media (max-width: 700px) {
+    .hero__art-wrap {
+      width: 100%;
+    }
+  }
+</style>

@@ -1,0 +1,234 @@
+---
+import Icon from './Icon.astro';
+import { t, path, navOrder, type Lang, type PageKey } from '../i18n/utils';
+
+interface Props {
+  page: PageKey;
+  lang: Lang;
+}
+const { page, lang } = Astro.props;
+const d = t(lang);
+const other: Lang = lang === 'es' ? 'en' : 'es';
+---
+
+<header class="site-header" data-header>
+  <div class="container site-header__inner">
+    <a class="brand" href={path('home', lang)} aria-label="TBAgri – {d.nav.home}">
+      <img src="/images/logo.png" alt="TBAgri" width="120" height="52" />
+    </a>
+
+    <nav class="nav" id="site-nav" data-nav aria-label={d.nav.menu}>
+      <ul class="nav__list">
+        {
+          navOrder.map((key) => (
+            <li>
+              <a
+                class="nav__link"
+                href={path(key, lang)}
+                aria-current={key === page ? 'page' : undefined}
+                data-nav-link={key}
+              >
+                {d.nav[key]}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <a
+        class="lang-switch"
+        href={path(page, other)}
+        hreflang={other}
+        lang={other}
+        data-lang-switch
+      >
+        {
+          other === 'en' ? (
+            <svg class="flag" viewBox="0 0 30 20" aria-hidden="true">
+              <rect width="30" height="20" fill="#b22234" />
+              <path d="M0 3h30M0 6.1h30M0 9.2h30M0 12.3h30M0 15.4h30M0 18.5h30" stroke="#fff" stroke-width="1.55" />
+              <rect width="13" height="10.8" fill="#3c3b6e" />
+            </svg>
+          ) : (
+            <svg class="flag" viewBox="0 0 30 20" aria-hidden="true">
+              <rect width="30" height="20" fill="#c60b1e" />
+              <rect y="5" width="30" height="10" fill="#ffc400" />
+            </svg>
+          )
+        }
+        <span>{d.nav.switchLang}</span>
+      </a>
+    </nav>
+
+    <button
+      class="nav-toggle"
+      type="button"
+      aria-controls="site-nav"
+      aria-expanded="false"
+      data-nav-toggle
+      data-label-open={d.nav.menu}
+      data-label-close={d.nav.close}
+    >
+      <span class="visually-hidden" data-nav-toggle-label>{d.nav.menu}</span>
+      <Icon name="menu" class="nav-toggle__open" />
+      <Icon name="close" class="nav-toggle__close" />
+    </button>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: saturate(160%) blur(8px);
+    transition: box-shadow 0.25s;
+  }
+  .site-header.is-scrolled {
+    box-shadow: 0 2px 16px rgba(12, 59, 127, 0.1);
+  }
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    height: var(--header-h);
+  }
+  .brand img {
+    width: auto;
+    height: 46px;
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
+  .nav__list {
+    display: flex;
+    gap: clamp(14px, 2.4vw, 34px);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .nav__link {
+    position: relative;
+    display: inline-block;
+    padding: 6px 0;
+    text-decoration: none;
+    color: var(--navy);
+    font-size: var(--fs-sm);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+  .nav__link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: var(--green);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s var(--ease);
+  }
+  .nav__link:hover::after,
+  .nav__link[aria-current='page']::after {
+    transform: scaleX(1);
+  }
+  .nav__link[aria-current='page'] {
+    font-weight: 700;
+  }
+  .lang-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: var(--navy);
+    font-size: var(--fs-sm);
+  }
+  .lang-switch span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .flag {
+    width: 24px;
+    height: 16px;
+    border-radius: 2px;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
+  }
+  .nav-toggle {
+    display: none;
+    border: 0;
+    background: none;
+    color: var(--navy);
+    padding: 8px;
+    cursor: pointer;
+  }
+  .nav-toggle :global(.nav-toggle__close) {
+    display: none;
+  }
+
+  @media (max-width: 900px) {
+    .nav-toggle {
+      display: inline-grid;
+      place-items: center;
+    }
+    .nav {
+      position: fixed;
+      inset: var(--header-h) 0 auto 0;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      padding: 8px var(--gutter) 24px;
+      background: var(--white);
+      box-shadow: 0 16px 30px rgba(12, 59, 127, 0.12);
+      transform: translateY(-8px);
+      opacity: 0;
+      visibility: hidden;
+      transition:
+        opacity 0.25s var(--ease),
+        transform 0.25s var(--ease),
+        visibility 0.25s;
+    }
+    .nav.is-open {
+      opacity: 1;
+      transform: none;
+      visibility: visible;
+    }
+    .nav__list {
+      flex-direction: column;
+      gap: 0;
+    }
+    .nav__link {
+      display: block;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--green-50);
+      font-size: var(--fs-base);
+    }
+    .nav__link::after {
+      display: none;
+    }
+    .nav__link[aria-current='page'] {
+      color: var(--green-700);
+    }
+    .lang-switch {
+      padding-top: 16px;
+    }
+    .lang-switch span {
+      position: static;
+      width: auto;
+      height: auto;
+      clip: auto;
+    }
+    .nav-toggle[aria-expanded='true'] :global(.nav-toggle__open) {
+      display: none;
+    }
+    .nav-toggle[aria-expanded='true'] :global(.nav-toggle__close) {
+      display: block;
+    }
+  }
+</style>

@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import ServiceModel from '../components/sections/ServiceModel.astro';
+import ProductGroups from '../components/sections/ProductGroups.astro';
+import PostHarvest from '../components/sections/PostHarvest.astro';
+import Digital from '../components/sections/Digital.astro';
+import { getLang } from '../i18n/utils';
+const lang = getLang(Astro.currentLocale);
+---
+
+<BaseLayout page="products" ogImage="/images/products-banner.webp">
+  <PageHero lang={lang} page="products" image="field-harvester" />
+  <ServiceModel lang={lang} />
+  <ProductGroups lang={lang} />
+  <PostHarvest lang={lang} />
+  <Digital lang={lang} />
+</BaseLayout>

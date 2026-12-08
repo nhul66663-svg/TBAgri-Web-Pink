@@ -1,0 +1,248 @@
+---
+import Icon from '../Icon.astro';
+import CtaButton from '../CtaButton.astro';
+import type { IconName } from '../icons';
+import { t, type Lang } from '../../i18n/utils';
+interface Props {
+  lang: Lang;
+}
+const d = t(Astro.props.lang).solution;
+const icons: IconName[] = [
+  'soil',
+  'seed',
+  'tillage',
+  'sowing',
+  'fertilizer',
+  'shield',
+  'droplet',
+  'wheat',
+  'sun',
+  'mill',
+  'package',
+  'store',
+];
+// Bước 1 nằm hơi lệch trái đỉnh vòng tròn, đi theo chiều kim đồng hồ, mỗi bước 30°
+const R = 37; // bán kính (% của khung)
+const steps = d.steps.map((label, i) => {
+  const a = ((-15 + 30 * i) * Math.PI) / 180;
+  return {
+    label,
+    icon: icons[i],
+    x: +(R * Math.sin(a)).toFixed(2),
+    y: +(-R * Math.cos(a)).toFixed(2),
+  };
+});
+---
+
+<section class="cycle section" aria-labelledby="cycle-title">
+  <div class="container">
+    <h2 class="h-display text-center reveal" id="cycle-title">{d.title}</h2>
+
+    <div class="wheel reveal">
+      <svg class="wheel__ring" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="49" class="wheel__outer" />
+        <circle cx="50" cy="50" r="27" class="wheel__inner" />
+        <path id="cycle-arc" d="M 16 40 A 36 36 0 0 1 46 13.5" fill="none" />
+        <text class="wheel__start"><textPath href="#cycle-arc">{d.start} →</textPath></text>
+      </svg>
+
+      <div class="wheel__center">
+        <svg class="wheel__grain" viewBox="0 0 100 100" aria-hidden="true">
+          {
+            Array.from({ length: 9 }, (_, i) => {
+              const a = (200 + i * 16) * (Math.PI / 180);
+              const x = 50 + 34 * Math.cos(a);
+              const y = 50 + 34 * Math.sin(a);
+              return <ellipse cx={x} cy={y} rx="3" ry="6" transform={`rotate(${200 + i * 16 + 90} ${x} ${y})`} />;
+            })
+          }
+        </svg>
+        <h3 class="wheel__title">{d.centerTitle}</h3>
+        <p class="wheel__text">{d.centerText}</p>
+      </div>
+
+      <ol class="wheel__steps">
+        {
+          steps.map((s, i) => (
+            <li class="step" style={`--x:${s.x}%;--y:${s.y}%;--i:${i}`}>
+              <span class="step__label">
+                <span class="step__num">{i + 1}.</span> {s.label}
+              </span>
+              <Icon name={s.icon} class="step__icon" size={30} />
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+
+    <div class="cycle__cta reveal">
+      <CtaButton label={d.cta} variant="navy" icon="phone" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .cycle {
+    background:
+      radial-gradient(60% 50% at 20% 20%, rgba(255, 255, 255, 0.9), transparent 70%),
+      radial-gradient(50% 40% at 85% 70%, rgba(255, 255, 255, 0.8), transparent 70%),
+      linear-gradient(180deg, #e8f4fd, #cfe6f8);
+    overflow: hidden;
+  }
+  .wheel {
+    position: relative;
+    width: min(100%, 680px);
+    aspect-ratio: 1;
+    margin: clamp(28px, 4vw, 48px) auto 0;
+  }
+  .wheel__ring {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .wheel__outer {
+    fill: rgba(181, 219, 246, 0.55);
+    stroke: rgba(255, 255, 255, 0.9);
+    stroke-width: 0.6;
+  }
+  .wheel__inner {
+    fill: #f3f9fe;
+    stroke: #b9dcf4;
+    stroke-width: 2.4;
+  }
+  .wheel__start {
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 3px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    fill: var(--navy);
+  }
+  .wheel__center {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 46%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    display: grid;
+    place-items: center;
+  }
+  .wheel__grain {
+    position: absolute;
+    width: 100%;
+    fill: rgba(91, 185, 71, 0.13);
+  }
+  .wheel__title {
+    position: relative;
+    color: var(--navy);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: clamp(0.85rem, 0.6rem + 1vw, 1.3rem);
+    line-height: 1.2;
+  }
+  .wheel__text {
+    position: relative;
+    margin-top: 6px;
+    font-size: clamp(0.7rem, 0.6rem + 0.35vw, 0.9rem);
+    color: var(--ink-soft);
+    max-width: 22ch;
+  }
+  .wheel__steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .step {
+    position: absolute;
+    left: calc(50% + var(--x));
+    top: calc(50% + var(--y));
+    width: 17%;
+    aspect-ratio: 1 / 0.92;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 6px;
+    text-align: center;
+    background: #d6efc6;
+    border: 2px solid rgba(255, 255, 255, 0.95);
+    border-radius: 14px 14px 22px 22px;
+    color: var(--navy);
+    box-shadow: 0 4px 12px rgba(12, 59, 127, 0.06);
+    transition:
+      transform 0.3s var(--ease),
+      background-color 0.3s,
+      color 0.3s;
+  }
+  .step:hover {
+    transform: translate(-50%, -50%) scale(1.08);
+    background: var(--green);
+    color: var(--white);
+    z-index: 2;
+  }
+  .step__label {
+    font-size: clamp(0.6rem, 0.45rem + 0.45vw, 0.82rem);
+    font-weight: 500;
+    line-height: 1.2;
+  }
+  .step__num {
+    font-weight: 700;
+  }
+  .step :global(.step__icon) {
+    color: var(--green-600);
+    width: clamp(20px, 3.6vw, 32px);
+    height: clamp(20px, 3.6vw, 32px);
+    transition: color 0.3s;
+  }
+  .step:hover :global(.step__icon) {
+    color: var(--white);
+  }
+  .cycle__cta {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: clamp(-40px, -3vw, 0px);
+  }
+
+  @media (max-width: 640px) {
+    .wheel {
+      aspect-ratio: auto;
+    }
+    .wheel__ring {
+      display: none;
+    }
+    .wheel__center {
+      position: static;
+      transform: none;
+      width: 100%;
+      margin-bottom: 20px;
+    }
+    .wheel__grain {
+      display: none;
+    }
+    .wheel__steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .step {
+      position: static;
+      transform: none;
+      width: auto;
+    }
+    .step:hover {
+      transform: scale(1.04);
+    }
+    .step__label {
+      font-size: 0.72rem;
+    }
+    .cycle__cta {
+      justify-content: center;
+      margin-top: 28px;
+    }
+  }
+</style>

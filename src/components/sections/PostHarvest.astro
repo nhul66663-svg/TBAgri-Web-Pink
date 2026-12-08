@@ -1,0 +1,255 @@
+---
+import { t, type Lang } from '../../i18n/utils';
+interface Props {
+  lang: Lang;
+}
+const d = t(Astro.props.lang).postHarvest;
+const images = [
+  'ph-1-harvest',
+  'ph-2-transport',
+  'ph-3-screening',
+  'ph-4-drying',
+  'ph-5-husking',
+  'ph-6-polishing',
+  'ph-7-packing',
+  'ph-8-distribution',
+];
+---
+
+<section class="ph" aria-labelledby="ph-title">
+  <div class="ph__panel">
+    <div class="container">
+      <h2 class="h-display text-center ph__title reveal" id="ph-title">{d.title}</h2>
+
+      <ol class="ph__flow reveal">
+        {
+          d.steps.map((label, i) => (
+            <li class="ph__step" style={`--n:${i}`}>
+              <img src={`/images/${images[i]}.webp`} alt="" width="360" height="330" loading="lazy" />
+              <span>
+                {i + 1}. {label}
+              </span>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+
+    <div class="ph__solutions">
+      <div class="container ph__grid" data-tabs data-tabs-orientation="vertical">
+        <div class="ph__card reveal">
+          <img src="/images/drying.webp" alt={d.imageAlt} width="740" height="530" loading="lazy" />
+          <div class="ph__tablist" role="tablist" aria-orientation="vertical" aria-label={d.title}>
+            {
+              d.tabs.map((tab, i) => (
+                <button
+                  class="ph__tab"
+                  type="button"
+                  role="tab"
+                  id={`ph-tab-${i}`}
+                  aria-controls={`ph-panel-${i}`}
+                  aria-selected={i === 0 ? 'true' : 'false'}
+                  tabindex={i === 0 ? 0 : -1}
+                >
+                  {tab.title}
+                </button>
+              ))
+            }
+          </div>
+        </div>
+        <div class="ph__panels reveal">
+          {
+            d.tabs.map((tab, i) => (
+              <div class="tab-panel" role="tabpanel" id={`ph-panel-${i}`} aria-labelledby={`ph-tab-${i}`} hidden={i !== 0}>
+                <h3 class="h-eyebrow">{tab.title}</h3>
+                <p>{tab.text}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+      <img class="ph__field" src="/images/field-harvester.webp" alt={d.fieldAlt} width="1256" height="572" loading="lazy" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .ph {
+    background: var(--green-100);
+  }
+  .ph__panel {
+    position: relative;
+    background: var(--white);
+    border-radius: clamp(60px, 10vw, 140px) 0 0 0;
+    padding-top: clamp(48px, 6vw, 64px);
+    overflow: hidden;
+  }
+  .ph__title {
+    max-width: 24ch;
+    margin-inline: auto;
+    font-size: clamp(1.4rem, 1rem + 1.6vw, 2.2rem);
+  }
+  .ph__flow {
+    list-style: none;
+    margin: clamp(28px, 4vw, 40px) 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 28px 40px;
+  }
+  .ph__step {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+    color: var(--navy);
+    font-weight: 500;
+    font-size: var(--fs-sm);
+  }
+  .ph__step img {
+    width: 100%;
+    max-width: 150px;
+    aspect-ratio: 1;
+    object-fit: contain;
+    transition: transform 0.3s var(--ease);
+  }
+  .ph__step:hover img {
+    transform: translateY(-4px) scale(1.05);
+  }
+  /* Bố cục chữ S: hàng 1 trái→phải (1–4), hàng 2 phải→trái (5–8) */
+  .ph__step:nth-child(5) {
+    grid-area: 2 / 4;
+  }
+  .ph__step:nth-child(6) {
+    grid-area: 2 / 3;
+  }
+  .ph__step:nth-child(7) {
+    grid-area: 2 / 2;
+  }
+  .ph__step:nth-child(8) {
+    grid-area: 2 / 1;
+  }
+  .ph__step::after {
+    content: '';
+    position: absolute;
+    top: 42%;
+    width: 30px;
+    height: 0;
+    border-top: 2px dashed var(--green);
+  }
+  .ph__step:nth-child(-n + 3)::after {
+    right: -36px;
+  }
+  .ph__step:nth-child(n + 5):nth-child(-n + 7)::after {
+    left: -36px;
+  }
+  .ph__step:nth-child(4)::after {
+    top: auto;
+    bottom: -22px;
+    left: 50%;
+    width: 0;
+    height: 18px;
+    border-top: 0;
+    border-left: 2px dashed var(--green);
+  }
+  .ph__step:nth-child(8)::after {
+    display: none;
+  }
+
+  .ph__solutions {
+    position: relative;
+    margin-top: clamp(40px, 5vw, 64px);
+    padding-bottom: clamp(160px, 22vw, 260px);
+    background: linear-gradient(180deg, var(--white) 0%, var(--sky-100) 45%, #cfe6c0 100%);
+  }
+  .ph__grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 290px) minmax(0, 1fr);
+    gap: clamp(28px, 6vw, 64px);
+    align-items: start;
+    padding-left: clamp(0px, 15vw, 170px);
+  }
+  .ph__card {
+    background: var(--green-100);
+    border-radius: 0 40px 0 40px;
+    padding: 10px 10px 18px;
+  }
+  .ph__card img {
+    width: 100%;
+    aspect-ratio: 272 / 195;
+    object-fit: cover;
+    border-radius: 0 32px 0 32px;
+  }
+  .ph__tablist {
+    display: flex;
+    flex-direction: column;
+    padding: 16px 20px 0;
+  }
+  .ph__tab {
+    text-align: left;
+    border: 0;
+    border-bottom: 1px solid #b8c9b0;
+    background: none;
+    padding: 12px 2px;
+    color: var(--navy);
+    font-size: var(--fs-sm);
+    cursor: pointer;
+    transition:
+      color 0.2s,
+      border-color 0.2s;
+  }
+  .ph__tab:last-child {
+    border-bottom: 0;
+  }
+  .ph__tab[aria-selected='true'] {
+    font-weight: 600;
+    border-bottom: 2px solid var(--navy);
+  }
+  .ph__tab:hover {
+    color: var(--green-700);
+  }
+  .ph__panels {
+    padding-top: clamp(0px, 4vw, 60px);
+  }
+  .ph__panels p {
+    margin-top: 16px;
+    font-size: var(--fs-sm);
+    max-width: 40ch;
+  }
+  .ph__field {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: clamp(180px, 24vw, 320px);
+    object-fit: cover;
+    object-position: 30% 100%;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 30%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 30%);
+  }
+
+  @media (max-width: 760px) {
+    .ph__flow {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    .ph__step:nth-child(n) {
+      grid-area: auto;
+    }
+    .ph__step::after {
+      display: none;
+    }
+    .ph__grid {
+      grid-template-columns: 1fr;
+      padding-left: 0;
+    }
+    .ph__field {
+      width: 100%;
+    }
+  }
+</style>

@@ -1,0 +1,19 @@
+---
+import Icon from './Icon.astro';
+import type { IconName } from './icons';
+import { LEAD_ID } from '../i18n/utils';
+
+interface Props {
+  label: string;
+  variant?: 'green' | 'navy';
+  icon?: IconName;
+  class?: string;
+}
+const { label, variant = 'green', icon, class: className } = Astro.props;
+---
+
+<!-- Mọi CTA đều dẫn về lead form (#formulario) trên trang hiện tại -->
+<a class:list={['btn', `btn--${variant}`, className]} href={`#${LEAD_ID}`} data-cta>
+  {icon && <Icon name={icon} />}
+  <span>{label}</span>
+</a>

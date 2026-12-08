@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/sections/Hero.astro';
+import Partner from '../components/sections/Partner.astro';
+import CycleWheel from '../components/sections/CycleWheel.astro';
+import Philosophy from '../components/sections/Philosophy.astro';
+import ServiceModel from '../components/sections/ServiceModel.astro';
+import ProductGroups from '../components/sections/ProductGroups.astro';
+import PostHarvest from '../components/sections/PostHarvest.astro';
+import Digital from '../components/sections/Digital.astro';
+import Benefits from '../components/sections/Benefits.astro';
+import { getLang } from '../i18n/utils';
+const lang = getLang(Astro.currentLocale);
+---
+
+<BaseLayout page="home">
+  <Hero lang={lang} />
+  <Partner lang={lang} overlap />
+  <CycleWheel lang={lang} />
+  <Philosophy lang={lang} />
+  <ServiceModel lang={lang} />
+  <ProductGroups lang={lang} />
+  <PostHarvest lang={lang} />
+  <Digital lang={lang} />
+  <Benefits lang={lang} />
+</BaseLayout>

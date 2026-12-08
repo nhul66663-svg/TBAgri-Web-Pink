@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import Partner from '../components/sections/Partner.astro';
+import CycleWheel from '../components/sections/CycleWheel.astro';
+import Philosophy from '../components/sections/Philosophy.astro';
+import ServiceModel from '../components/sections/ServiceModel.astro';
+import { getLang } from '../i18n/utils';
+const lang = getLang(Astro.currentLocale);
+---
+
+<BaseLayout page="intro">
+  <PageHero lang={lang} page="intro" image="audience-authorities" />
+  <Partner lang={lang} />
+  <CycleWheel lang={lang} />
+  <Philosophy lang={lang} />
+  <ServiceModel lang={lang} />
+</BaseLayout>

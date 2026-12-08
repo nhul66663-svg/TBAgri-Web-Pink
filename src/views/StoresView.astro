@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import Stores from '../components/sections/Stores.astro';
+import { getLang } from '../i18n/utils';
+const lang = getLang(Astro.currentLocale);
+---
+
+<BaseLayout page="stores">
+  <PageHero lang={lang} page="stores" image="contact-field" />
+  <Stores lang={lang} />
+</BaseLayout>

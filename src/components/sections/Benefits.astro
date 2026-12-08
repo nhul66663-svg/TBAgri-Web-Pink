@@ -1,0 +1,113 @@
+---
+import Icon from '../Icon.astro';
+import CtaButton from '../CtaButton.astro';
+import { t, type Lang } from '../../i18n/utils';
+interface Props {
+  lang: Lang;
+}
+const all = t(Astro.props.lang);
+const d = all.benefits;
+const c = all.collaborate;
+---
+
+<section class="benefits" aria-labelledby="benefits-title">
+  <div class="benefits__panel">
+    <h2 class="h-display reveal" id="benefits-title">{d.title}</h2>
+    <div class="accordion reveal" data-accordion>
+      {
+        d.items.map((item, i) => (
+          <details open={i === 0}>
+            <summary>
+              <span>{item.title}</span>
+              <Icon name="chevron-down" class="accordion__chev" />
+            </summary>
+            <p>{item.text}</p>
+          </details>
+        ))
+      }
+    </div>
+
+    <div class="collab reveal">
+      <h2 class="h-display">{c.title}</h2>
+      <p>{c.text}</p>
+      <CtaButton label={c.cta} />
+    </div>
+  </div>
+</section>
+
+<style>
+  .benefits {
+    position: relative;
+    background:
+      linear-gradient(90deg, rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0) 55%),
+      url('/images/contact-field.webp') right center / cover no-repeat;
+  }
+  .benefits__panel {
+    width: min(100%, max(54%, 620px));
+    padding: clamp(48px, 6vw, 72px) clamp(24px, 4vw, 48px) clamp(56px, 7vw, 96px)
+      max(var(--gutter), calc((100vw - var(--container)) / 2));
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.55));
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border-radius: 0 40px 40px 0;
+  }
+  .accordion {
+    margin-top: 32px;
+    max-width: 400px;
+  }
+  .accordion details {
+    border-bottom: 2px solid #b8c2cc;
+  }
+  .accordion summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 0;
+    list-style: none;
+    cursor: pointer;
+    color: var(--navy);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: var(--fs-h3);
+  }
+  .accordion summary::-webkit-details-marker {
+    display: none;
+  }
+  .accordion summary:hover {
+    color: var(--green-700);
+  }
+  .accordion :global(.accordion__chev) {
+    flex: none;
+    color: var(--green);
+    transition: transform 0.3s var(--ease);
+  }
+  .accordion details[open] :global(.accordion__chev) {
+    transform: rotate(180deg);
+  }
+  .accordion details p {
+    padding-bottom: 20px;
+    font-size: var(--fs-sm);
+    animation: fade-in 0.35s var(--ease);
+  }
+  .collab {
+    margin-top: clamp(56px, 8vw, 88px);
+  }
+  .collab p {
+    margin: 16px 0 28px;
+    font-size: var(--fs-sm);
+    max-width: 52ch;
+  }
+  @media (max-width: 760px) {
+    .benefits {
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.2)),
+        url('/images/contact-field.webp') center / cover no-repeat;
+    }
+    .benefits__panel {
+      width: 100%;
+      border-radius: 0;
+      padding-inline: var(--gutter);
+    }
+  }
+</style>
